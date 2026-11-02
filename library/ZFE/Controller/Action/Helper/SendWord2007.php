@@ -7,7 +7,7 @@
 /**
  * Помощник отправки файла Word из объекта PHPWord.
  */
-class ZFE_Controller_Action_Helper_SendWord2007 extends Zend_Controller_Action_Helper_Abstract
+class ZFE_Controller_Action_Helper_SendWord2007 extends ZFE_Controller_Action_Helper_AbstractSend
 {
     /**
      * Отправить файл Word из объекта PHPWord.
@@ -17,10 +17,7 @@ class ZFE_Controller_Action_Helper_SendWord2007 extends Zend_Controller_Action_H
      */
     public function direct(PhpOffice\PhpWord\PhpWord $word, $fileName)
     {
-        if ($err = error_get_last()) {
-            Zend_Debug::dump($err);
-            die;
-        }
+        $this->handleLastError();
 
         $response = $this->getResponse();
         $response->clearAllHeaders();

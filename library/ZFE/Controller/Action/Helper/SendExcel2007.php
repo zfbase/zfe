@@ -9,7 +9,7 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet as PHPSpreadsheet;
 /**
  * Помощник отправки файла Excel из объекта PHPExcel.
  */
-class ZFE_Controller_Action_Helper_SendExcel2007 extends Zend_Controller_Action_Helper_Abstract
+class ZFE_Controller_Action_Helper_SendExcel2007 extends ZFE_Controller_Action_Helper_AbstractSend
 {
     /**
      * Отправить файл Excel из объекта PHPExcel / PHPSpreadsheet.
@@ -35,10 +35,7 @@ class ZFE_Controller_Action_Helper_SendExcel2007 extends Zend_Controller_Action_
 
     public function sendPhpExcel(PHPExcel $excel, string $fileName)
     {
-        if ($err = error_get_last()) {
-            Zend_Debug::dump($err);
-            exit();
-        }
+        $this->handleLastError();
 
         $response = $this->getResponse();
         $response->clearAllHeaders();
@@ -57,10 +54,7 @@ class ZFE_Controller_Action_Helper_SendExcel2007 extends Zend_Controller_Action_
 
     public function sendPhpSpreadsheet(PHPSpreadsheet $spreadsheet, string $fileName)
     {
-        if ($err = error_get_last()) {
-            Zend_Debug::dump($err);
-            exit();
-        }
+        $this->handleLastError();
 
         $response = $this->getResponse();
         $response->clearAllHeaders();

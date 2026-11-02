@@ -7,7 +7,7 @@
 /**
  * Помощник отправки файла Word из шаблона PHPWord.
  */
-class ZFE_Controller_Action_Helper_SendWord2007Template extends Zend_Controller_Action_Helper_Abstract
+class ZFE_Controller_Action_Helper_SendWord2007Template extends ZFE_Controller_Action_Helper_AbstractSend
 {
     /**
      * Отправить файл Word из шаблона PHPWord.
@@ -20,10 +20,7 @@ class ZFE_Controller_Action_Helper_SendWord2007Template extends Zend_Controller_
         $this->getActionController()->getHelper('layout')->disableLayout();
         $this->getActionController()->getHelper('viewRenderer')->setNoRender(true);
 
-        if ($err = error_get_last()) {
-            Zend_Debug::dump($err);
-            die;
-        }
+        $this->handleLastError();
 
         $response = $this->getResponse();
         $response->clearAllHeaders();
