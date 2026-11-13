@@ -42,16 +42,16 @@ class ZFE_Console_Helper_ProgressBar extends ZFE_Console_Helper_Abstract
     protected $_prefix;
 
     /**
-     * Метка времени начала процесса.
+     * Метка времени начала процесса, microtime(true).
      *
-     * @var int
+     * @var float
      */
     protected $_startTime;
 
     /**
-     * Метка времени завершения процесса.
+     * Метка времени завершения процесса, microtime(true).
      *
-     * @var int
+     * @var float
      */
     protected $_finishTime;
 
@@ -155,11 +155,13 @@ class ZFE_Console_Helper_ProgressBar extends ZFE_Console_Helper_Abstract
     /**
      * Запустить и отобразить бар.
      *
-     * @param int|float $max
-     * @param int|float $min
-     * @param int|float $start
+     * @param int|float      $max
+     * @param int|float      $min
+     * @param int|float      $start
+     * @param int|float|null $startTime метка microtime(true)
+     * @param bool           $echo
      */
-    public function start($max = null, $min = null, $start = null, ?int $startTime = null, bool $echo = true): string
+    public function start($max = null, $min = null, $start = null, $startTime = null, bool $echo = true): string
     {
         $this->_prepare($max, $min, $start, $startTime);
 
@@ -302,11 +304,12 @@ class ZFE_Console_Helper_ProgressBar extends ZFE_Console_Helper_Abstract
     /**
      * Подготовить к запуску.
      *
-     * @param int|float $max
-     * @param int|float $min
-     * @param int|float $start
+     * @param int|float      $max
+     * @param int|float      $min
+     * @param int|float      $start
+     * @param int|float|null $startTime метка microtime(true)
      */
-    protected function _prepare($max = null, $min = null, $start = null, ?int $startTime = null): void
+    protected function _prepare($max = null, $min = null, $start = null, $startTime = null): void
     {
         $this->_startTime = $startTime ?? microtime(true);
 
